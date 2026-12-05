@@ -1,0 +1,7 @@
+node_modules
+logs
+.env
+reports
+.impeccable
+relatorio-json-schema.md
+.DS_Store

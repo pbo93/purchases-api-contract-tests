@@ -1,0 +1,9 @@
+{
+  "valid": { "items": [{ "productId": 2, "quantity": 1 }] },
+  "emptyItems": { "items": [] },
+  "nonexistentProduct": { "items": [{ "productId": 9999, "quantity": 1 }] },
+  "insufficientStock": { "items": [{ "productId": 5, "quantity": 9999 }] },
+  "seedPurchaseId": 1,
+  "invalidId": "abc",
+  "nonexistentId": 9999
+}
