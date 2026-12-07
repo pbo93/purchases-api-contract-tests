@@ -1,0 +1,58 @@
+name: Tests
+
+on:
+  pull_request:
+    branches: [main]
+    # default types: opened, synchronize, reopened
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PORT: 3000
+      BASE_URL: http://localhost:3000
+      SWAGGER_PATH: src/docs/swagger.json
+      # Seed user from src/database/seed.js (public test data, not a secret)
+      USER_EMAIL: ana@test.com
+      USER_PASSWORD: password123
+      JWT_SECRET: ci-only-secret
+    steps:
+      - name: Clone the project
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start the API
+        run: nohup npm start > api.log 2>&1 &
+
+      - name: Wait for the API (/health, every 1s)
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf "$BASE_URL/health" > /dev/null; then
+              echo "API is up after ${i}s"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "API did not become healthy within 30s"
+          cat api.log
+          exit 1
+
+      - name: Run tests
+        run: npm test
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: reports/
+          if-no-files-found: ignore
