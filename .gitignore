@@ -1,7 +1,8 @@
 node_modules
 logs
 .env
-reports
+reports/
 .impeccable
+relatorios/
 relatorio-json-schema.md
 .DS_Store
