@@ -125,6 +125,17 @@ npm start      # terminal 1
 npm test       # terminal 2; HTML/JSON report is written to reports/
 ```
 
+## Performance tests
+
+k6 scripts in `k6/` exercise the main (2xx) flow of every operation: 50 virtual users, 5s ramp-up, threshold `p(95) < 200ms` per operation. Requires [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/).
+
+```bash
+npm start          # terminal 1 (restart it before every run: POST /purchases consumes in-memory stock)
+npm run test:perf  # terminal 2; HTML report: reports/k6/report.html
+```
+
+Optional variables: `BASE_URL`, `USER_EMAIL`, `USER_PASSWORD`, `THINK_TIME` (seconds between iterations, default 1).
+
 ## Final notes
 
 - `app` is exported from `src/server.js`, so supertest can be added without changes.
